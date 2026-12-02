@@ -1,0 +1,32 @@
+name: triggers-workflow
+
+on:
+  push:
+    branches:
+      - 'aprendiendo-github-actions'
+    paths:
+      - '**.py'
+  pull_request:
+    types:
+      - [opened, labeled]
+    branches: 
+      - 'aprendiendo-github-actions'
+    paths:
+      - '**.py'
+  issues:
+    types: [opened, edited, closed]
+  issue_comment:
+    - types: [created, deleted]
+  workflow_dispatch:
+    inputs:
+      alerta:
+        description: 'nivel'
+        required: true
+        default: medio
+        type: choice
+        options:
+          - bajo
+          - medio
+  schedule:
+    - cron: '30 5,17 * * *'
+
