@@ -7,8 +7,7 @@ on:
     paths:
       - '**.py'
   pull_request:
-    types:
-      - [opened, labeled]
+    types: [opened, labeled]
     branches: 
       - 'aprendiendo-github-actions'
     paths:
@@ -16,7 +15,7 @@ on:
   issues:
     types: [opened, edited, closed]
   issue_comment:
-    - types: [created, deleted]
+    types: [created, deleted]
   workflow_dispatch:
     inputs:
       alerta:
@@ -29,4 +28,26 @@ on:
           - medio
   schedule:
     - cron: '30 5,17 * * *'
+jobs:
+  hola-mundo-manual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Definir nombre
+        run: echo "USERNAME=${{ inputs.nombre }}" >> $GITHUB_ENV
+      - name: Definir lenguaje
+        run: echo "LANGUAGE=${{ inputs.lenguaje_favorito }}" >> $GITHUB_ENV
+      - name: Correr script
+        run: python hola_lenguaje.py
+  hola-mundo:
+    if: ${{ github.event_name != 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Definir variable
+        run: echo "USERNAME=${{ github.actor }}" >> $GITHUB_ENV
+      - name: Correr script
+        run: python hola_mundo.py
 
