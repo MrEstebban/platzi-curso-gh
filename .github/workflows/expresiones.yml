@@ -18,13 +18,13 @@ on:
         type: number
         default: 1.70
 jobs:
-  mayor:
+  menor:
     if: ${{ inputs.edad < 18 }}
     runs-on: ubuntu-latest
     steps:
       - name: Correr script menor edad
         run: echo ${{ inputs.nombre }} es menor de edad y mide ${{inputs.estatura}}
-  menor:
+  mayor:
     if: ${{ inputs.edad >= 18 }}
     runs-on: ubuntu-latest
     steps:
