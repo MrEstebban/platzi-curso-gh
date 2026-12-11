@@ -1,0 +1,33 @@
+name: Expresiones
+run-name: Esteban está aprendiendo a usar Expresiones!
+on:
+  workflow_dispatch:
+    inputs:
+      edad:
+        description: 'Edad'
+        required: true
+        type: number
+      nombre: 
+        description: 'Tu nombre'
+        required: true
+        default: 'Esteban'
+        type: string
+      estatura:
+        description: 'Tu estatura'
+        required: true
+        type: number
+        default: 1.70
+jobs:
+  mayor:
+    if: ${{ inputs.edad < 18 }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Correr script menor edad
+        run: echo ${{ inputs.nombre }} es menor de edad y mide ${{inputs.estatura}}
+  menor:
+    if: ${{ inputs.edad >= 18 }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Correr script mayor edad
+        run: echo ${{ inputs.nombre }} es mayor de edad y mide ${{ inputs.estatura }}
+        
